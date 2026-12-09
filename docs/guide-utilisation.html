@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide d'utilisation — Académie Quiz IT</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    color: #1e293b; font-size: 10.5pt; line-height: 1.55; margin: 0;
+  }
+  h1 {
+    font-size: 26pt; margin: 0 0 4px; color: #4f46e5; letter-spacing: -0.5px;
+  }
+  .subtitle { font-size: 12pt; color: #64748b; margin-bottom: 6px; }
+  .badge {
+    display: inline-block; background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe;
+    border-radius: 999px; padding: 2px 10px; font-size: 9pt; font-weight: 600;
+  }
+  .cover { border-bottom: 3px solid #4f46e5; padding-bottom: 16px; margin-bottom: 22px; }
+  h2 {
+    font-size: 15pt; color: #4f46e5; margin: 26px 0 8px;
+    border-bottom: 2px solid #e2e8f0; padding-bottom: 4px;
+  }
+  h3 { font-size: 11.5pt; color: #334155; margin: 16px 0 6px; }
+  p, li { margin: 5px 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace; background: #f1f5f9;
+    padding: 1px 5px; border-radius: 4px; font-size: 9.5pt; color: #be123c;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 8px;
+    font-family: Consolas, monospace; font-size: 9pt; line-height: 1.5;
+    overflow-x: hidden; white-space: pre-wrap;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 9.5pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 700; color: #334155; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .tip {
+    background: #ecfdf5; border-left: 4px solid #10b981; padding: 10px 12px;
+    border-radius: 0 8px 8px 0; margin: 12px 0;
+  }
+  .warn {
+    background: #fff7ed; border-left: 4px solid #f97316; padding: 10px 12px;
+    border-radius: 0 8px 8px 0; margin: 12px 0;
+  }
+  .step { display: flex; gap: 10px; margin: 10px 0; }
+  .step .num {
+    flex: 0 0 24px; height: 24px; border-radius: 50%; background: #4f46e5; color: #fff;
+    font-size: 10pt; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .page-break { page-break-before: always; }
+  .cols { display: flex; gap: 14px; }
+  .cols > div { flex: 1; }
+  .kbd {
+    display: inline-block; border: 1px solid #cbd5e1; border-bottom-width: 2px;
+    border-radius: 5px; padding: 0 6px; font-family: Consolas, monospace;
+    font-size: 9pt; background: #fff;
+  }
+  footer { margin-top: 30px; font-size: 8.5pt; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <span class="badge">PROJET DE PORTFOLIO</span>
+  <h1>Académie Quiz IT</h1>
+  <div class="subtitle">Guide d'utilisation complet — installer, utiliser, personnaliser et déployer</div>
+  <div class="subtitle" style="font-size:10pt">Next.js · Prisma · SQLite · Tailwind CSS — version 0.1.0</div>
+</div>
+
+<h2>1. Présentation</h2>
+<p>
+  <strong>Académie Quiz IT</strong> est une plateforme web d'entraînement par quiz, inspirée des
+  plateformes de formation type <em>Quiz Santé</em>, mais dédiée au domaine <strong>informatique</strong>.
+  Elle permet de tester et d'approfondir ses connaissances sur 10 thèmes (JavaScript, SQL,
+  réseaux, cybersécurité, algorithmes…), avec un suivi de progression, un classement et des certificats.
+</p>
+
+<h3>Fonctionnalités livrées</h3>
+<table>
+  <tr><th>Module</th><th>Ce qu'il fait</th></tr>
+  <tr><td>Catalogue des thèmes</td><td>10 thèmes, 150 questions, niveau de difficulté et progression personnelle affichée sur chaque carte.</td></tr>
+  <tr><td>Quiz — mode Apprentissage</td><td>Correction <em>et</em> explication affichées après chaque réponse.</td></tr>
+  <tr><td>Quiz — mode Examen</td><td>Chronomètre global, aucune correction en cours de route, note finale uniquement.</td></tr>
+  <tr><td>Grand Mix</td><td>Tirage de questions puisées dans tous les thèmes à la fois.</td></tr>
+  <tr><td>Flashcards</td><td>Cartes recto/verso, mode « réponds d'abord de tête », raccourcis clavier.</td></tr>
+  <tr><td>Mon parcours</td><td>Statistiques, maîtrise par thème, historique, favoris, certificats.</td></tr>
+  <tr><td>Classement</td><td>Podium et tableau des joueurs classés par points.</td></tr>
+  <tr><td>Salle de jeux</td><td>4 mini-jeux : Quiz des Champions, Le Mot Mystère (pendu IT), Trouvez l'intrus, Pourquoi Docteur ? — avec records et 7 stickers à débloquer.</td></tr>
+  <tr><td>Célébration</td><td>Confettis + message vocal (synthèse vocale du navigateur) à la fin d'un bon score, explications écoutables.</td></tr>
+  <tr><td>Certificats</td><td>Débloqués automatiquement à ≥ 80 % sur un thème (avec code unique).</td></tr>
+  <tr><td>Back-office</td><td>CRUD des questions + import JSON en masse (rôle ADMIN uniquement), verrouillé en plus par un <strong>code secret enseignant</strong>.</td></tr>
+  <tr><td>Comptes & sécurité</td><td>Inscription/connexion, sessions en cookie httpOnly, mots de passe hachés en scrypt.</td></tr>
+</table>
+
+<h2 class="page-break">2. Prérequis</h2>
+<ul>
+  <li><strong>Node.js 20 ou supérieur</strong> (installé : version <code>26.13.1 LTS</code>) — <a href="https://nodejs.org">nodejs.org</a></li>
+  <li><strong>npm</strong> (inclus avec Node.js)</li>
+  <li>Un navigateur récent (Edge, Chrome, Firefox, Safari)</li>
+  <li>Aucun serveur de base de données à installer : le projet utilise <strong>SQLite</strong> (fichier local).</li>
+</ul>
+<div class="tip"><strong>Astuce PowerShell (Windows) :</strong> si <code>npm</code> est bloqué par une
+politique d'exécution de scripts, utilisez <code>npm.cmd</code> ou lancez
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</div>
+
+<h2>3. Installation et lancement</h2>
+
+<div class="step"><div class="num">1</div><div><strong>Ouvrir un terminal</strong> dans le dossier du projet
+<code>C:\Users\Acer\Desktop\dev\academie-quiz-it</code></div></div>
+
+<div class="step"><div class="num">2</div><div><strong>Installer les dépendances</strong></div></div>
+<pre><code>npm install</code></pre>
+
+<div class="step"><div class="num">3</div><div><strong>Créer la base + charger le contenu</strong></div></div>
+<pre><code>npm run db:push     # crée le fichier prisma/dev.db
+npm run db:seed     # insère les thèmes, les 150 questions et 2 comptes de démo</code></pre>
+
+<div class="step"><div class="num">4</div><div><strong>Démarrer le serveur de développement</strong></div></div>
+<pre><code>npm run dev</code></pre>
+
+<div class="step"><div class="num">5</div><div><strong>Ouvrir le navigateur</strong> sur
+<a href="http://localhost:3000">http://localhost:3000</a></div></div>
+
+<h3>Comptes de démonstration</h3>
+<table>
+  <tr><th>Rôle</th><th>E-mail</th><th>Mot de passe</th><th>Accès</th></tr>
+  <tr><td>Étudiant</td><td><code>demo@quiz-it.fr</code></td><td><code>demo1234</code></td><td>Quiz, parcours, classement, flashcards</td></tr>
+  <tr><td>Administrateur</td><td><code>admin@quiz-it.fr</code></td><td><code>admin1234</code></td><td>Tout + back-office <code>/admin</code></td></tr>
+</table>
+<div class="warn">En production, changez ces mots de passe et la variable <code>AUTH_SECRET</code> dans <code>.env</code>.</div>
+
+<h2 class="page-break">4. Utiliser la plateforme</h2>
+
+<h3>4.1 Passer un quiz</h3>
+<ul>
+  <li>Depuis l'accueil, cliquez sur un thème (ou <strong>🎲 Grand Mix</strong>).</li>
+  <li>Choisissez la taille du tirage : <strong>5, 10, 15 ou 20 questions</strong>.</li>
+  <li>Sélectionnez le mode : <strong>💡 Apprentissage</strong> (correction instantanée) ou
+      <strong>⏱️ Examen</strong> (chrono, note à la fin).</li>
+  <li>À la fin : score en pourcentage, verdict, certificat éventuel et <strong>correction complète</strong> question par question avec l'explication.</li>
+</ul>
+
+<h3>4.2 Raccourcis clavier du quiz</h3>
+<p><span class="kbd">A</span> <span class="kbd">B</span> <span class="kbd">C</span> <span class="kbd">D</span>
+choisir une réponse · <span class="kbd">Entrée</span> valider / question suivante</p>
+
+<h3>4.3 Flashcards</h3>
+<ul>
+  <li>Filtrez par thème (ou « 🎲 Tous »).</li>
+  <li>Cliquez sur la carte pour afficher les propositions, puis pour la <strong>retourner</strong> et voir la réponse + l'explication.</li>
+  <li>Raccourcis : <span class="kbd">Espace</span> retourner · <span class="kbd">←</span> <span class="kbd">→</span> naviguer ·
+      <span class="kbd">Q</span> masquer les options (mode pure mémoire).</li>
+</ul>
+
+<h3>4.4 Mon parcours</h3>
+<ul>
+  <li>Bonnes réponses, questions répondues, précision globale et nombre de certificats.</li>
+  <li>Barre de <strong>maîtrise par thème</strong> : vos résultats cumulés, thème par thème.</li>
+ 	<li>Historique récent des tentatives (mode, durée, score) et liste des certificats avec leur code.</li>
+</ul>
+
+<h3>4.5 Le classement</h3>
+<p>Podium des 3 meilleurs joueurs + tableau complet. Le classement se base sur le <strong>total
+de bonnes réponses</strong>, puis sur la précision. Il faut être connecté pour apparaître.</p>
+
+<h3>4.6 La Salle de jeux 🎮</h3>
+<p>Accessible depuis le bouton <strong>🎮 Salle de jeux</strong> de l'accueil ou de la
+navigation. Quatre mini-jeux pour varier :</p>
+<table>
+  <tr><th>Jeu</th><th>Principe</th><th>Détails</th></tr>
+  <tr><td>🧠 Quiz des Champions</td><td>10 questions tirées au sort dans tous les thèmes</td><td>corrigé et expliqué à chaque réponse</td></tr>
+  <tr><td>🔤 Le Mot Mystère</td><td>le pendu informatique (REACT, DOCKER, POSTGRES…)</td><td>92 mots · 3 difficultés · 5 mots par partie · clavier tactile ou physique</td></tr>
+  <tr><td>🔎 Trouvez l'intrus</td><td>4 éléments vont ensemble, 1 n'y a pas sa place</td><td>31 groupes · 10 manches · 1 joker · explication à chaque manche</td></tr>
+  <tr><td>❓ Pourquoi Docteur ?</td><td>cartes question → réponse → explication détaillée</td><td>40 cartes filtrables · lecture à voix haute</td></tr>
+</table>
+<ul>
+  <li>⭐ <strong>Cahier de réussites</strong> : 7 stickers à débloquer (mots parfaits, records,
+      8/10 à l'intrus, 10 cartes lues, quiz à 100 %, premier certificat).</li>
+  <li>🏆 <strong>Records</strong> enregistrés localement (localStorage) et affichés sur la page des jeux.</li>
+  <li>🎊 <strong>Confettis + message vocal</strong> à la fin d'un quiz réussi (synthèse vocale
+      du navigateur, aucune dépendance).</li>
+  <li>🤖 <strong>Mascotte « Bot Sourire »</strong> en bas à droite : une astuce aléatoire et un
+      raccourci vers les jeux (fermable définitivement).</li>
+</ul>
+
+<h2 class="page-break">5. Administration du contenu</h2>
+<p>Connectez-vous avec <code>admin@quiz-it.fr</code> puis ouvrez <strong>🛠️ Admin</strong> dans la navigation.</p>
+
+<div class="tip"><strong>🔒 Mode enseignant :</strong> le back-office réclame en plus un
+<strong>code secret</strong> : <code>prof2026</code>. Il reste valable le temps de l'onglet.
+Change-le dans <code>src/components/AdminGate.tsx</code> (constante <code>CODE</code>).</div>
+
+<h3>5.1 Onglet « Questions »</h3>
+<p>Liste de toutes les questions, filtrable par thème, avec suppression. On y voit immédiatement
+la bonne réponse de chaque question.</p>
+
+<h3>5.2 Onglet « Créer »</h3>
+<p>Formulaire complet : thème, énoncé, 4 propositions (cocher la bonne), explication, difficulté.</p>
+
+<h3>5.3 Onglet « Import JSON » — recommandé pour ajouter beaucoup de questions</h3>
+<p>Collez un tableau JSON, par exemple :</p>
+<pre><code>[
+  {
+    "theme": "javascript",
+    "statement": "Que retourne typeof null ?",
+    "choices": ["\"null\"", "\"object\"", "\"undefined\"", "\"boolean\""],
+    "answerIndex": 1,
+    "explanation": "Un bug historique de JavaScript.",
+    "difficulty": "Facile"
+  }
+]</code></pre>
+<p>Le champ <code>theme</code> accepte le <strong>slug</strong> (ex. <code>reseau</code>) ou le
+<strong>nom</strong> du thème (ex. <code>Réseaux</code>). Les erreurs ligne à ligne sont remontées
+sans bloquer le reste de l'import.</p>
+
+<div class="tip"><strong>Deuxième méthode :</strong> modifiez directement <code>prisma/seed.ts</code>
+puis lancez <code>npm run db:reset</code> (recrée la base et recharge tout).</div>
+
+<h2>6. Commandes utiles</h2>
+<table>
+  <tr><th>Commande</th><th>Rôle</th></tr>
+  <tr><td><code>npm run dev</code></td><td>Serveur de développement (hot reload) — <code>localhost:3000</code></td></tr>
+  <tr><td><code>npm run build</code></td><td>Build de production</td></tr>
+  <tr><td><code>npm run start</code></td><td>Serveur de production (après build)</td></tr>
+  <tr><td><code>npm run db:push</code></td><td>Synchronise le schéma Prisma avec la base</td></tr>
+  <tr><td><code>npm run db:seed</code></td><td>Insère/actualise le contenu de démonstration</td></tr>
+  <tr><td><code>npm run db:reset</code></td><td><strong>Réinitialise</strong> la base puis recharge le contenu</td></tr>
+</table>
+
+<h2 class="page-break">7. Architecture du projet</h2>
+
+<h3>7.1 Arborescence</h3>
+<pre><code>academie-quiz-it/
+├─ prisma/
+│  ├─ schema.prisma          # Modèle de la base de données
+│  └─ seed.ts                # 10 thèmes + 150 questions + comptes de démo
+├─ src/
+│  ├─ app/                   # Pages (App Router)
+│  │  ├─ page.tsx            # Accueil : hero + catalogue des thèmes
+│  │  ├─ login/ register/    # Connexion / inscription
+│  │  ├─ quiz/[slug]/        # Écran de quiz (thème ou "mix")
+│  │  ├─ jeux/               # Salle de jeux (menu, records, stickers)
+│  │  │  ├─ mot-mystere/     # Pendu informatique
+│  │  │  ├─ intrus/          # Trouvez l'intrus
+│  │  │  └─ pourquoi/        # Cartes « Pourquoi Docteur ? »
+│  │  ├─ flashcards/         # Cartes recto/verso
+│  │  ├─ classement/         # Classement des joueurs
+│  │  ├─ mon-parcours/       # Progression, certificats, historique
+│  │  ├─ admin/              # Back-office (rôle ADMIN + code secret)
+│  │  └─ api/                # Routes REST (voir 7.3)
+│  ├─ components/
+│  │  ├─ QuizPlayer.tsx      # Lecteur de quiz
+│  │  ├─ games/              # MotMystere, TrouveIntrus, PourquoiDocteur
+│  │  ├─ AdminGate.tsx       # Cadenas « mode enseignant »
+│  │  ├─ Mascotte.tsx        # Bot flottant (conseils)
+│  │  └─ Nav · Flashcards · AdminPanel
+│  ├─ data/games.ts          # Mots, groupes d'intrus, cartes Q/R
+│  └─ lib/                   # db, auth, admin, quiz,
+│                            # confetti · speech · records · stickers
+├─ .env                      # DATABASE_URL, AUTH_SECRET
+├─ next.config.ts · tsconfig.json · postcss.config.mjs
+└─ package.json</code></pre>
+
+<h3>7.2 Modèle de données (Prisma / SQLite)</h3>
+<table>
+  <tr><th>Table</th><th>Contenu</th></tr>
+  <tr><td><code>User</code></td><td>nom, e-mail, mot de passe haché, rôle (USER/ADMIN)</td></tr>
+  <tr><td><code>Session</code></td><td>jeton de session en cookie httpOnly, date d'expiration</td></tr>
+  <tr><td><code>Theme</code></td><td>nom, slug, icône, couleur, difficulté, description</td></tr>
+  <tr><td><code>Question</code></td><td>énoncé, propositions (JSON), indice de la bonne réponse, explication, difficulté</td></tr>
+  <tr><td><code>Attempt</code></td><td>tentative : mode, score, total, durée</td></tr>
+  <tr><td><code>Answer</code></td><td>réponse détaillée de chaque tentative (question choisie, validité)</td></tr>
+  <tr><td><code>Favorite</code></td><td>questions mises en favori par un utilisateur</td></tr>
+  <tr><td><code>Certificate</code></td><td>certificat obtenu (≥ 80 %) avec code unique</td></tr>
+</table>
+
+<h3>7.3 API REST</h3>
+<table>
+  <tr><th>Méthode</th><th>Route</th><th>Rôle</th></tr>
+  <tr><td>POST</td><td><code>/api/auth/register</code></td><td>Créer un compte et ouvrir une session</td></tr>
+  <tr><td>POST</td><td><code>/api/auth/login</code></td><td>Se connecter</td></tr>
+  <tr><td>POST</td><td><code>/api/auth/logout</code></td><td>Se déconnecter</td></tr>
+  <tr><td>GET</td><td><code>/api/quiz?slug=&count=</code></td><td>Tirage de questions (thème ou mix)</td></tr>
+  <tr><td>POST</td><td><code>/api/attempts</code></td><td>Enregistrer une tentative (score recalculé côté serveur)</td></tr>
+  <tr><td>GET</td><td><code>/api/attempts</code></td><td>Historique des tentatives</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/favorites</code></td><td>Lister / basculer les favoris</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/admin/questions</code></td><td>Lister / créer des questions (ADMIN)</td></tr>
+  <tr><td>PUT/DELETE</td><td><code>/api/admin/questions/:id</code></td><td>Modifier / supprimer (ADMIN)</td></tr>
+  <tr><td>POST</td><td><code>/api/admin/import</code></td><td>Import JSON en masse (ADMIN)</td></tr>
+</table>
+
+<h2 class="page-break">8. Déploiement (portfolio)</h2>
+<p>Pour mettre la démo en ligne gratuitement :</p>
+<div class="step"><div class="num">1</div><div>Publiez le code sur <strong>GitHub</strong> (le dossier
+<code>.env</code> et <code>prisma/dev.db</code> sont déjà ignorés par <code>.gitignore</code>).</div></div>
+<div class="step"><div class="num">2</div><div>Importez le dépôt sur <strong>Vercel</strong>
+(<a href="https://vercel.com">vercel.com</a>) — Next.js est détecté automatiquement.</div></div>
+<div class="step"><div class="num">3</div><div>Créez une base PostgreSQL managée gratuite
+(<strong>Neon</strong>, <strong>Supabase</strong> ou <strong>Vercel Postgres</strong>), puis
+remplacez le provider <code>sqlite</code> par <code>postgresql</code> dans
+<code>prisma/schema.prisma</code> et mettez à jour <code>DATABASE_URL</code>.</div></div>
+<div class="step"><div class="num">4</div><div>Ajoutez dans Vercel : <code>DATABASE_URL</code>,
+<code>AUTH_SECRET</code> (valeurs secrètes) et exécutez
+<code>npx prisma db push</code> + <code>npm run db:seed</code> une seule fois.</div></div>
+<div class="step"><div class="num">5</div><div>Changez le mot de passe de l'administrateur.</div></div>
+
+<h2>9. Dépannage</h2>
+<table>
+  <tr><th>Symptôme</th><th>Solution</th></tr>
+  <tr><td><code>npm n'est pas reconnu</code></td><td>Redémarrez le terminal, ou utilisez <code>npm.cmd</code> (politique d'exécution PowerShell).</td></tr>
+  <tr><td><code>Prisma Client non généré</code></td><td><code>npx prisma generate</code></td></tr>
+  <tr><td>Page « Aucune question »</td><td><code>npm run db:push && npm run db:seed</code></td></tr>
+  <tr><td>Port 3000 occupé</td><td><code>npm run dev -- -p 3001</code></td></tr>
+  <tr><td>Redirection vers <code>/login</code> en boucle</td><td>Créez un compte ou utilisez le compte de démo (cookies bloqués en navigation privée stricte ?)</td></tr>
+  <tr><td>Erreur <code>AUTH_SECRET</code></td><td>Vérifiez la présence du fichier <code>.env</code> à la racine</td></tr>
+  <tr><td>Base à réinitialiser</td><td><code>npm run db:reset</code></td></tr>
+</table>
+
+<h2>10. Pistes d'évolution</h2>
+<ul>
+  <li>Multiplier les questions (viser 300+) et les thèmes (DevOps, Cloud, Docker, React avancé…).</li>
+  <li>Mode duels en temps réel (socket.io) et tours hebdomadaires.</li>
+  <li>Génération du certificat en PDF téléchargeable.</li>
+  <li>PWA installable (service worker) pour réviser hors ligne.</li>
+  <li>Système « à revoir » inspiré du spaced repetition (SM-2).</li>
+  <li>Export CSV des questions et statistiques groupées par promotion.</li>
+</ul>
+
+<footer>
+  Académie Quiz IT — guide d'utilisation · généré le 27 novembre 2026 · Next.js 15 / Prisma 6 / SQLite / Tailwind CSS 4
+</footer>
+
+</body>
+</html>
