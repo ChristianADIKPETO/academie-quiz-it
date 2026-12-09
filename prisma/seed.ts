@@ -1,7 +1,16 @@
 import { PrismaClient } from "@prisma/client";
+import { PrismaLibSQL } from "@prisma/adapter-libsql";
 import { randomBytes, scryptSync } from "crypto";
 
-const prisma = new PrismaClient();
+// Base en ligne (Turso) si TURSO_DATABASE_URL est défini, sinon fichier local.
+const prisma = process.env.TURSO_DATABASE_URL
+  ? new PrismaClient({
+      adapter: new PrismaLibSQL({
+        url: process.env.TURSO_DATABASE_URL,
+        authToken: process.env.TURSO_AUTH_TOKEN,
+      }),
+    })
+  : new PrismaClient();
 
 /** Hachage identique à src/lib/auth.ts (scrypt + sel). */
 function hashPassword(password: string): string {
